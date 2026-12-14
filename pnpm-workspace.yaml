@@ -1,0 +1,16 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+allowBuilds:
+  '@google/genai': true
+  bufferutil: false
+  esbuild: true
+  protobufjs: true
+  sharp: true
+  utf-8-validate: true
+  workerd: true
+
+onlyBuiltDependencies:
+  - "@oxlint/binding-win32-x64-msvc"
+  - "esbuild"

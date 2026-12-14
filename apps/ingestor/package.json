@@ -1,0 +1,27 @@
+{
+  "name": "@lattice/ingestor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "probe:base": "tsx src/probe-base.ts",
+    "lint": "oxlint src tests",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@lattice/config": "workspace:*",
+    "@lattice/contracts": "workspace:*",
+    "@lattice/event-bus": "workspace:*",
+    "@lattice/observability": "workspace:*",
+    "@lattice/provider-router": "workspace:*",
+    "ioredis": "^5.11.1"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.18.1",
+    "ws": "^8.18.0"
+  }
+}

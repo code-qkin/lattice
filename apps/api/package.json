@@ -1,0 +1,25 @@
+{
+  "name": "@lattice/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "lint": "oxlint src tests",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@lattice/config": "workspace:*",
+    "@lattice/contracts": "workspace:*",
+    "@lattice/database": "workspace:*",
+    "@lattice/domain": "workspace:*",
+    "@lattice/event-bus": "workspace:*",
+    "@lattice/observability": "workspace:*",
+    "fastify": "^5.5.0",
+    "ioredis": "^5.11.1",
+    "zod": "^4.1.5"
+  }
+}

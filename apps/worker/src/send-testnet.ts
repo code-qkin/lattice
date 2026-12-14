@@ -1,0 +1,28 @@
+import { createPublicClient, createWalletClient, http } from "viem";
+import { baseSepolia } from "viem/chains";
+import { privateKeyToAccount } from "viem/accounts";
+import { loadRootConfig } from "@lattice/config";
+import { createDatabase, PostgresTestnetExecutionAuditRepository } from "@lattice/database";
+import { EncryptedFileVault } from "@lattice/domain";
+
+const passphrase = process.env.LATTICE_VAULT_PASSPHRASE;
+if (!passphrase) throw new Error("Set LATTICE_VAULT_PASSPHRASE first");
+const vault = EncryptedFileVault.open(process.env.LATTICE_VAULT_PATH ?? "./.data/lattice-vault.json", passphrase);
+const secretRef = "vault://wallet/evm-1789341461017";
+const secret = vault.get(secretRef);
+if (!secret || !/^0x[0-9a-fA-F]{64}$/.test(secret)) throw new Error("Generated EVM wallet secret unavailable");
+const account = privateKeyToAccount(secret as `0x${string}`);
+const transport = http("https://sepolia.base.org");
+const publicClient = createPublicClient({ chain: baseSepolia, transport });
+const walletClient = createWalletClient({ account, chain: baseSepolia, transport });
+const to = "0x0000000000000000000000000000000000000002" as `0x${string}`;
+const balance = await publicClient.getBalance({ address: account.address });
+const gas = await publicClient.estimateGas({ account, to, value: 1n });
+const hash = await walletClient.sendTransaction({ account, to, value: 1n, gas });
+const receipt = await publicClient.waitForTransactionReceipt({ hash });
+const database = createDatabase(loadRootConfig().DATABASE_URL);
+const repository = new PostgresTestnetExecutionAuditRepository(database.db);
+await repository.save("audit-base-sepolia-vault-wallet-001", { auditId: "audit-base-sepolia-vault-wallet-001", route: "base-sepolia", ecosystem: "EVM", chainId: "84532", from: account.address, to, value: "1", balanceWei: balance.toString(), estimatedGas: gas.toString(), transactionHash: hash, blockNumber: receipt.blockNumber.toString(), gasUsed: receipt.gasUsed.toString(), status: receipt.status === "success" ? "CONFIRMED" : "FAILED", signed: true, broadcasted: true });
+console.log(JSON.stringify({ from: account.address, to, valueWei: "1", chainId: 84532, transactionHash: hash, blockNumber: receipt.blockNumber.toString(), gasUsed: receipt.gasUsed.toString(), status: receipt.status, signed: true, broadcasted: true }, null, 2));
+vault.lock();
+await database.close();

@@ -1,0 +1,42 @@
+{
+  "name": "lattice",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.19.0",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "dev:web": "pnpm --filter @lattice/web dev",
+    "dev:api": "pnpm --filter @lattice/api dev",
+    "dev:worker": "pnpm --filter @lattice/worker dev",
+    "dev:ingestor": "pnpm --filter @lattice/ingestor dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format": "oxfmt apps packages docs",
+    "demo": "pnpm --filter @lattice/worker demo",
+    "demo:m1": "pnpm --filter @lattice/worker demo:m1",
+    "demo:m1:ws": "pnpm --filter @lattice/worker demo:m1:ws",
+    "probe:base": "pnpm --filter @lattice/ingestor probe:base",
+    "db:generate": "pnpm --filter @lattice/database generate",
+    "db:migrate": "pnpm --filter @lattice/database migrate"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.1",
+    "oxfmt": "0.61.0",
+    "oxlint": "1.76.0",
+    "oxlint-tsgolint": "7.0.2001",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.5",
+    "turbo": "^2.5.6",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "^4.0.67",
+    "ai": "^7.0.97"
+  }
+}
